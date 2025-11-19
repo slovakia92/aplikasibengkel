@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BengkelReminder</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background-color: #1e3a8a;
+            color: white;
+            width: 250px;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .topbar-title h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .topbar-title p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 4px 0 0 0;
+        }
+
+        .topbar-menu {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background: #f1f5f9;
+            border-radius: 6px;
+        }
+
+        .admin-avatar {
+            width: 32px;
+            height: 32px;
+            background: #1e3a8a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .admin-details {
+            font-size: 12px;
+        }
+
+        .admin-details p:first-child {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .admin-details p:last-child {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-logout:hover {
+            background: #b91c1c;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card.primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            color: white;
+            border: none;
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            color: white;
+            border: none;
+        }
+
+        .stat-card.danger {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            border: none;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-brand p {
+            font-size: 12px;
+            opacity: 0.7;
+            margin: 4px 0 0 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li a {
+            display: block;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-menu li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left-color: white;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 30px 0 20px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-list {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-list-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 16px;
+            font-weight: 600;
+        }
+
+        .service-list-body {
+            padding: 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .service-item {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item:hover {
+            background: #f8fafc;
+        }
+
+        .service-info {
+            flex: 1;
+        }
+
+        .service-vehicle {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .service-customer {
+            font-size: 13px;
+            color: #64748b;
+            margin: 4px 0 0 0;
+        }
+
+        .service-phone {
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 2px 0 0 0;
+        }
+
+        .service-date {
+            font-weight: 600;
+            color: #dc2626;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .empty-state-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .spinner-small {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e2e8f0;
+            border-top-color: #1e3a8a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .topbar-menu {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🔧 BengkelReminder</h2>
+                <p>Sistem Pengingat Servis</p>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Pelanggan</a></li>
+                <li><a href="vehicles.html">🚗 Kendaraan</a></li>
+                <li><a href="schedule.html">📅 Jadwal Servis</a></li>
+                <li><a href="reminders.html">📬 Log Reminder</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di BengkelReminder</p>
+                </div>
+                <div class="topbar-menu">
+                    <div class="admin-info">
+                        <div class="admin-avatar" id="adminAvatar"></div>
+                        <div class="admin-details">
+                            <p id="adminName">Admin</p>
+                            <p id="adminEmail">admin@bengkel.com</p>
+                        </div>
+                    </div>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Alert Container -->
+            <div data-alert-container></div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="customers.html" class="btn btn-primary">+ Tambah Pelanggan</a>
+                <a href="vehicles.html" class="btn btn-primary">+ Tambah Kendaraan</a>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card primary">
+                    <div class="stat-label">Total Pelanggan</div>
+                    <p class="stat-value" id="totalCustomers">-</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Total Kendaraan</div>
+                    <p class="stat-value" id="totalVehicles">-</p>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Reminder Terkirim</div>
+                    <p class="stat-value" id="remindersSent">-</p>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-label">Reminder Gagal</div>
+                    <p class="stat-value" id="remindersFailed">-</p>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <h2 class="section-title">📅 Jadwal Servis Mendatang (7 Hari)</h2>
+            <div class="services-grid">
+                <div class="service-list">
+                    <div class="service-list-header">Jadwal Servis Mendatang</div>
+                    <div class="service-list-body" id="upcomingServices">
+                        <div class="loading">
+                            <div class="spinner-small"></div>
+                            <p style="margin-top: 8px;">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-list">
+                    <div class="service-list-header">⚠️ Servis Sudah Lewat</div>
+                    <div class="service-list-body" id="overdueServices">
+                        <div class="loading">
+                            <div class="spinner-small"></div>
+                            <p style="margin-top: 8px;">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/utils.js"></script>
+    <script>
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const response = await API.checkAuth();
+                if (response.success) {
+                    // Set admin info
+                    const admin = response.data;
+                    document.getElementById('adminName').textContent = admin.admin_name || 'Admin';
+                    document.getElementById('adminEmail').textContent = admin.admin_email;
+                    document.getElementById('adminAvatar').textContent = (admin.admin_name || 'A').charAt(0).toUpperCase();
+                    Storage.set('admin', admin);
+                }
+            } catch (error) {
+                window.location.href = '../index.html';
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                const response = await API.getDashboard();
+                if (response.success) {
+                    const data = response.data;
+                    
+                    // Update statistics
+                    document.getElementById('totalCustomers').textContent = Format.number(data.statistics.total_customers);
+                    document.getElementById('totalVehicles').textContent = Format.number(data.statistics.total_vehicles);
+                    document.getElementById('remindersSent').textContent = Format.number(data.statistics.reminders_sent);
+                    document.getElementById('remindersFailed').textContent = Format.number(data.statistics.reminders_failed);
+
+                    // Update upcoming services
+                    renderUpcomingServices(data.upcoming_services);
+
+                    // Update overdue services
+                    renderOverdueServices(data.overdue_services);
+                }
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal memuat data dashboard', 'error');
+            }
+        }
+
+        function renderUpcomingServices(services) {
+            const container = document.getElementById('upcomingServices');
+            
+            if (!services || services.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><p>Tidak ada jadwal servis 7 hari mendatang</p></div>';
+                return;
+            }
+
+            let html = '';
+            services.forEach(service => {
+                const nextServiceDate = UI.formatDate(service.next_service_date);
+                html += `
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-vehicle">${service.vehicle_name} (${service.plate_number})</div>
+                            <div class="service-customer">${service.customer_name}</div>
+                            <div class="service-phone">${service.phone}</div>
+                        </div>
+                        <div class="service-date">${nextServiceDate}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderOverdueServices(services) {
+            const container = document.getElementById('overdueServices');
+            
+            if (!services || services.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><p>Tidak ada servis yang sudah lewat</p></div>';
+                return;
+            }
+
+            let html = '';
+            services.forEach(service => {
+                const nextServiceDate = UI.formatDate(service.next_service_date);
+                const daysDiff = Math.floor((new Date() - new Date(service.next_service_date)) / (1000 * 60 * 60 * 24));
+                html += `
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-vehicle">${service.vehicle_name} (${service.plate_number})</div>
+                            <div class="service-customer">${service.customer_name}</div>
+                            <div class="service-phone">${service.phone}</div>
+                        </div>
+                        <div class="service-date" style="color: #dc2626;">${daysDiff} hari lewat</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function handleLogout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                API.logout().then(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                }).catch(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                });
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            checkAuth();
+            loadDashboard();
+            // Refresh every 5 minutes
+            setInterval(loadDashboard, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BengkelReminder Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="icon" href="https://cdn.jsdelivr.net/npm/@heroicons/react/24/solid/car.svg" type="image/svg+xml">
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed top-0 left-0 h-screen w-[250px] bg-blue-700 text-white flex flex-col z-40 shadow-lg transition-transform duration-300">
+    <div class="flex items-center h-16 px-6 border-b border-blue-600">
+      <svg class="h-8 w-8 text-white mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><use href="#car" /></svg>
+      <span class="font-bold text-xl tracking-wide">BengkelReminder</span>
+    </div>
+    <nav class="flex-1 py-6 px-2 space-y-2">
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition font-semibold bg-blue-800">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#home" /></svg>
+        Dashboard
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#users" /></svg>
+        Data Pelanggan
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#history" /></svg>
+        Riwayat Service
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#calendar" /></svg>
+        Jadwal Reminder
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#chat" /></svg>
+        Pesan Custom WA
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#status" /></svg>
+        Status Pengiriman
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#import" /></svg>
+        Import / Export
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#settings" /></svg>
+        Pengaturan Bengkel
+      </a>
+      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
+        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#help" /></svg>
+        Bantuan
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Overlay untuk sidebar mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden md:hidden" style="backdrop-filter: blur(2px);"></div>
+
+  <!-- Main Content -->
+  <div class="main-content min-h-screen flex flex-col transition-all duration-300 md:ml-[250px] ml-0 md:pl-0 pl-0">
+    <!-- Navbar Atas -->
+    <nav class="sticky top-0 z-30 bg-white shadow-sm h-16 flex items-center justify-between px-4 md:px-8">
+      <div class="flex items-center space-x-4">
+        <button id="sidebar-toggle" class="md:hidden focus:outline-none">
+          <svg class="h-7 w-7 text-blue-700" fill="none" stroke="currentColor" stroke-width="2"><use href="#menu" /></svg>
+        </button>
+        <span class="text-lg font-bold text-blue-700">Dashboard</span>
+        <span class="ml-2 text-gray-400">/ Home</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <img src="https://i.pravatar.cc/40?img=3" alt="User" class="w-10 h-10 rounded-full border-2 border-blue-600">
+        <button class="bg-gray-100 text-blue-700 px-4 py-2 rounded-lg font-semibold shadow hover:bg-blue-50 transition">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Statistik Cards -->
+    <section class="reveal py-8 px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
+        <div class="bg-blue-100 p-3 rounded-full mr-4">
+          <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#users" /></svg>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-700 count-up" data-count="200">0</div>
+          <div class="text-sm text-gray-500 mt-1">Total Pelanggan</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
+        <div class="bg-blue-100 p-3 rounded-full mr-4">
+          <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#car" /></svg>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-700 count-up" data-count="120">0</div>
+          <div class="text-sm text-gray-500 mt-1">Total Kendaraan</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
+        <div class="bg-blue-100 p-3 rounded-full mr-4">
+          <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#bell" /></svg>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-700 count-up" data-count="15">0</div>
+          <div class="text-sm text-gray-500 mt-1">Reminder Hari Ini</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
+        <div class="bg-blue-100 p-3 rounded-full mr-4">
+          <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#calendar" /></svg>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-blue-700 count-up" data-count="50">0</div>
+          <div class="text-sm text-gray-500 mt-1">Reminder Bulan Ini</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
+        <div class="bg-red-100 p-3 rounded-full mr-4">
+          <svg class="h-7 w-7 text-red-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#x-circle" /></svg>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-red-600 count-up" data-count="2">0</div>
+          <div class="text-sm text-gray-500 mt-1">Reminder Gagal</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Log Notifikasi Reminder -->
+    <section class="reveal py-8 px-4 md:px-8">
+      <h2 class="text-lg font-bold text-blue-700 mb-4">Status Pengiriman Reminder</h2>
+      <div class="overflow-x-auto rounded-xl shadow-md bg-white">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-blue-100">
+            <tr>
+              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama Pelanggan</th>
+              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
+              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal Reminder</th>
+              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Status</th>
+              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-log-notifikasi" class="bg-white divide-y divide-gray-200">
+            <!-- Data log notifikasi akan diisi oleh dashboard.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quick Action Buttons -->
+    <section class="py-8 px-4 md:px-8 flex gap-4">
+      <button class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow hover:scale-105 hover:shadow-lg transition">Tambah Pelanggan</button>
+      <button class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow hover:scale-105 hover:shadow-lg transition">Tambah Riwayat Servis</button>
+    </section>
+  </div>
+  <style>
+    @media (max-width: 1024px) {
+      #sidebar {
+        transform: translateX(-100%);
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 40;
+      }
+      #sidebar.active {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+      }
+    }
+    @media (min-width: 1024px) {
+      #sidebar {
+        transform: translateX(0);
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 40;
+      }
+      .main-content {
+        margin-left: 250px !important;
+        padding-left: 0 !important;
+      }
+    }
+  </style>
+
+  <!-- Heroicons SVG Definitions -->
+  <svg style="display:none">
+    <symbol id="car" viewBox="0 0 24 24"><path d="M3 13l1-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 5M5 13v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm14 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M17 20v-2a4 4 0 0 0-3-3.87M9 20v-2a4 4 0 0 1 3-3.87M7 8a4 4 0 1 1 8 0 4 4 0 0 1-8 0zm13 8v2a4 4 0 0 1-3 3.87M3 16v2a4 4 0 0 0 3 3.87" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="import" viewBox="0 0 24 24"><path d="M12 19V6m0 0l-7 7m7-7l7 7" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09c.7 0 1.31-.4 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09c.7 0 1.31-.4 1.51-1V3a2 2 0 0 1 4 0v.09c0 .7.4 1.31 1 1.51a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09c0 .7.4 1.31 1 1.51a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09c-.7 0-1.31.4-1.51 1z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-1a4 4 0 1 0-4-4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0 1 18 14.158V11a6.002 6.002 0 0 0-4-5.659V5a2 2 0 1 0-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 0 1-6 0v-1m6 0H9" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  </svg>
+  <script src="dashboard.js"></script>
+</body>
+</html>

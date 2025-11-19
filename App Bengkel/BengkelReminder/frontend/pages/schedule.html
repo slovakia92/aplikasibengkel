@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Servis - BengkelReminder</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .page-container { display: flex; min-height: 100vh; }
+        .sidebar { background-color: #1e3a8a; color: white; width: 250px; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; }
+        .main-content { margin-left: 250px; flex: 1; padding: 20px; }
+        .topbar { background: white; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .topbar-title h1 { font-size: 24px; font-weight: 700; color: #1e293b; margin: 0; }
+        .topbar-title p { color: #64748b; font-size: 14px; margin: 4px 0 0 0; }
+        .sidebar-brand { padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 20px; text-align: center; }
+        .sidebar-brand h2 { font-size: 20px; font-weight: 700; margin: 0; }
+        .sidebar-brand p { font-size: 12px; opacity: 0.7; margin: 4px 0 0 0; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li a { display: block; padding: 12px 20px; color: rgba(255, 255, 255, 0.8); text-decoration: none; border-left: 3px solid transparent; transition: all 0.3s ease; }
+        .sidebar-menu li a:hover { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-menu li a.active { background-color: rgba(255, 255, 255, 0.2); border-left-color: white; color: white; }
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+        .btn-primary { background: #1e3a8a; color: white; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .card-header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 16px; font-weight: 600; }
+        .card-body { padding: 20px; }
+        .service-item { padding: 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+        .service-item:hover { background: #f8fafc; }
+        .service-info { flex: 1; }
+        .service-vehicle { font-weight: 600; color: #1e293b; }
+        .service-customer { font-size: 13px; color: #64748b; }
+        .service-phone { font-size: 12px; color: #94a3b8; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #94a3b8; }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table thead th { background: #f1f5f9; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        .table tbody td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .topbar-actions { display: flex; gap: 12px; }
+        @media (max-width: 768px) { .sidebar { width: 100%; height: auto; position: relative; } .main-content { margin-left: 0; } .topbar { flex-direction: column; gap: 12px; align-items: flex-start; } .grid-2 { grid-template-columns: 1fr; } .topbar-actions { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🔧 BengkelReminder</h2>
+                <p>Sistem Pengingat Servis</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Pelanggan</a></li>
+                <li><a href="vehicles.html">🚗 Kendaraan</a></li>
+                <li><a href="schedule.html" class="active">📅 Jadwal Servis</a></li>
+                <li><a href="reminders.html">📬 Log Reminder</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h1>Jadwal Servis</h1>
+                    <p>Lihat jadwal servis kendaraan</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <div data-alert-container></div>
+
+            <div class="grid-2">
+                <!-- Upcoming Services -->
+                <div class="card">
+                    <div class="card-header">📅 Jadwal Servis Mendatang (7 Hari)</div>
+                    <div class="card-body" id="upcomingContainer" style="max-height: 500px; overflow-y: auto;">
+                        <div class="empty-state">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Overdue Services -->
+                <div class="card">
+                    <div class="card-header">⚠️ Servis Sudah Lewat</div>
+                    <div class="card-body" id="overdueContainer" style="max-height: 500px; overflow-y: auto;">
+                        <div class="empty-state">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/utils.js"></script>
+    <script>
+        async function checkAuth() {
+            try {
+                const response = await API.checkAuth();
+                if (!response.success) {
+                    window.location.href = '../index.html';
+                }
+            } catch (error) {
+                window.location.href = '../index.html';
+            }
+        }
+
+        async function loadSchedules() {
+            try {
+                const response = await API.getDashboard();
+                if (response.success) {
+                    renderUpcoming(response.data.upcoming_services);
+                    renderOverdue(response.data.overdue_services);
+                }
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal memuat jadwal', 'error');
+            }
+        }
+
+        function renderUpcoming(services) {
+            const container = document.getElementById('upcomingContainer');
+            
+            if (!services || services.length === 0) {
+                container.innerHTML = '<div class="empty-state">✓ Tidak ada jadwal servis 7 hari mendatang</div>';
+                return;
+            }
+
+            let html = '';
+            services.forEach(service => {
+                const date = UI.formatDate(service.next_service_date);
+                html += `
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-vehicle">${service.vehicle_name}</div>
+                            <div class="service-customer">${service.customer_name}</div>
+                            <div class="service-phone">${service.plate_number}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; color: #1e3a8a;">${date}</div>
+                            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">${service.phone}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderOverdue(services) {
+            const container = document.getElementById('overdueContainer');
+            
+            if (!services || services.length === 0) {
+                container.innerHTML = '<div class="empty-state">✓ Tidak ada servis yang sudah lewat</div>';
+                return;
+            }
+
+            let html = '';
+            services.forEach(service => {
+                const date = UI.formatDate(service.next_service_date);
+                const daysDiff = Math.floor((new Date() - new Date(service.next_service_date)) / (1000 * 60 * 60 * 24));
+                html += `
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-vehicle">${service.vehicle_name}</div>
+                            <div class="service-customer">${service.customer_name}</div>
+                            <div class="service-phone">${service.plate_number}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="badge badge-danger">${daysDiff} hari lewat</span>
+                            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">${date}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function handleLogout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                API.logout().then(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                }).catch(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                });
+            }
+        }
+
+        window.addEventListener('load', () => {
+            checkAuth();
+            loadSchedules();
+            setInterval(loadSchedules, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>

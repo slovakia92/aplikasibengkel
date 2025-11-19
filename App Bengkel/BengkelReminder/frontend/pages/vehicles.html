@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kendaraan - BengkelReminder</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .page-container { display: flex; min-height: 100vh; }
+        .sidebar { background-color: #1e3a8a; color: white; width: 250px; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; }
+        .main-content { margin-left: 250px; flex: 1; padding: 20px; }
+        .topbar { background: white; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .topbar-title h1 { font-size: 24px; font-weight: 700; color: #1e293b; margin: 0; }
+        .topbar-title p { color: #64748b; font-size: 14px; margin: 4px 0 0 0; }
+        .sidebar-brand { padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 20px; text-align: center; }
+        .sidebar-brand h2 { font-size: 20px; font-weight: 700; margin: 0; }
+        .sidebar-brand p { font-size: 12px; opacity: 0.7; margin: 4px 0 0 0; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li a { display: block; padding: 12px 20px; color: rgba(255, 255, 255, 0.8); text-decoration: none; border-left: 3px solid transparent; transition: all 0.3s ease; }
+        .sidebar-menu li a:hover { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-menu li a.active { background-color: rgba(255, 255, 255, 0.2); border-left-color: white; color: white; }
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+        .btn-primary { background: #1e3a8a; color: white; }
+        .btn-primary:hover { background: #1e40af; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border-radius: 8px; overflow: hidden; }
+        .table thead th { background: #f1f5f9; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        .table tbody td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .table tbody tr:hover { background: #f8fafc; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); align-items: center; justify-content: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; padding: 24px; border-radius: 8px; width: 90%; max-width: 600px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); }
+        .modal-header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+        .modal-title { font-size: 20px; font-weight: 700; color: #1e293b; }
+        .modal-close { background: none; border: none; font-size: 28px; cursor: pointer; color: #64748b; float: right; }
+        .modal-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: right; }
+        .modal-footer .btn { margin-left: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: #1e293b; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+        .form-control:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .badge-mobil { background: #dbeafe; color: #1e40af; }
+        .badge-motor { background: #fce7f3; color: #831843; }
+        .empty-state { text-align: center; padding: 40px; color: #94a3b8; }
+        .topbar-actions { display: flex; gap: 12px; align-items: center; }
+        @media (max-width: 768px) { .sidebar { width: 100%; height: auto; position: relative; } .main-content { margin-left: 0; } .topbar { flex-direction: column; gap: 12px; align-items: flex-start; } .topbar-actions { width: 100%; justify-content: space-between; } .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🔧 BengkelReminder</h2>
+                <p>Sistem Pengingat Servis</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Pelanggan</a></li>
+                <li><a href="vehicles.html" class="active">🚗 Kendaraan</a></li>
+                <li><a href="schedule.html">📅 Jadwal Servis</a></li>
+                <li><a href="reminders.html">📬 Log Reminder</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h1>Manajemen Kendaraan</h1>
+                    <p>Kelola data kendaraan pelanggan</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" onclick="openAddModal()">+ Tambah Kendaraan</button>
+                    <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <div data-alert-container></div>
+
+            <!-- Vehicles Table -->
+            <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                <div id="vehiclesTableContainer" style="padding: 20px;">
+                    <div class="empty-state">
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 class="modal-title" id="modalTitle">Tambah Kendaraan</h2>
+            </div>
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label class="form-label" for="customerId">Pelanggan <span style="color: #dc2626;">*</span></label>
+                    <select id="customerId" class="form-control" required>
+                        <option value="">-- Pilih Pelanggan --</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="vehicleName">Nama Kendaraan</label>
+                        <input type="text" id="vehicleName" class="form-control" placeholder="ex: Honda Civic" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="plateNumber">Nomor Polisi</label>
+                        <input type="text" id="plateNumber" class="form-control" placeholder="ex: B 1234 ABC" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="vehicleType">Jenis Kendaraan</label>
+                        <select id="vehicleType" class="form-control" required>
+                            <option value="">-- Pilih Jenis --</option>
+                            <option value="mobil">Mobil</option>
+                            <option value="motor">Motor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="serviceInterval">Interval Servis (hari)</label>
+                        <input type="number" id="serviceInterval" class="form-control" value="30" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="lastServiceDate">Tanggal Servis Terakhir</label>
+                    <input type="date" id="lastServiceDate" class="form-control" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/utils.js"></script>
+    <script>
+        let vehicles = [];
+        let customers = [];
+        let editingVehicleId = null;
+
+        async function checkAuth() {
+            try {
+                const response = await API.checkAuth();
+                if (!response.success) {
+                    window.location.href = '../index.html';
+                }
+            } catch (error) {
+                window.location.href = '../index.html';
+            }
+        }
+
+        async function loadCustomers() {
+            try {
+                const response = await API.getCustomers();
+                if (response.success) {
+                    customers = response.data;
+                    populateCustomerSelect();
+                }
+            } catch (error) {
+                console.error('Failed to load customers:', error);
+            }
+        }
+
+        function populateCustomerSelect() {
+            const select = document.getElementById('customerId');
+            let html = '<option value="">-- Pilih Pelanggan --</option>';
+            customers.forEach(customer => {
+                html += `<option value="${customer.id}">${customer.name} (${customer.phone})</option>`;
+            });
+            select.innerHTML = html;
+        }
+
+        async function loadVehicles() {
+            try {
+                const response = await API.getVehicles();
+                if (response.success) {
+                    vehicles = response.data;
+                    renderVehiclesTable();
+                }
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal memuat data kendaraan', 'error');
+            }
+        }
+
+        function renderVehiclesTable() {
+            const container = document.getElementById('vehiclesTableContainer');
+            
+            if (vehicles.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Belum ada kendaraan terdaftar</p></div>';
+                return;
+            }
+
+            let html = '<table class="table"><thead><tr><th>Nama</th><th>Nomor Polisi</th><th>Jenis</th><th>Pelanggan</th><th>Servis Terakhir</th><th>Servis Berikutnya</th><th>Aksi</th></tr></thead><tbody>';
+            
+            vehicles.forEach(vehicle => {
+                const lastServiceDate = UI.formatDate(vehicle.last_service_date);
+                const nextServiceDate = vehicle.next_service_date ? UI.formatDate(vehicle.next_service_date) : '-';
+                const typeClass = vehicle.type === 'mobil' ? 'badge-mobil' : 'badge-motor';
+                const typeName = vehicle.type === 'mobil' ? 'Mobil' : 'Motor';
+                const customerName = vehicle.customer_name || 'Unknown';
+                
+                let statusClass = '';
+                let statusText = '';
+                if (vehicle.days_until_service < 0) {
+                    statusClass = 'style="color: #dc2626; font-weight: 600;"';
+                    statusText = `${Math.abs(vehicle.days_until_service)} hari lewat`;
+                } else if (vehicle.days_until_service <= 7) {
+                    statusClass = 'style="color: #f59e0b; font-weight: 600;"';
+                    statusText = `${vehicle.days_until_service} hari`;
+                } else {
+                    statusText = `${vehicle.days_until_service} hari`;
+                }
+
+                html += `
+                    <tr>
+                        <td><strong>${vehicle.vehicle_name}</strong></td>
+                        <td><code>${vehicle.plate_number}</code></td>
+                        <td><span class="badge ${typeClass}">${typeName}</span></td>
+                        <td>${customerName}</td>
+                        <td>${lastServiceDate}</td>
+                        <td ${statusClass}>${statusText}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="editVehicle(${vehicle.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteVehicle(${vehicle.id})">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function openAddModal() {
+            editingVehicleId = null;
+            document.getElementById('modalTitle').textContent = 'Tambah Kendaraan';
+            document.getElementById('vehicleForm').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('lastServiceDate').value = today;
+            document.getElementById('formModal').classList.add('show');
+        }
+
+        async function editVehicle(id) {
+            try {
+                const response = await API.getVehicle(id);
+                if (response.success) {
+                    const vehicle = response.data;
+                    editingVehicleId = id;
+                    document.getElementById('modalTitle').textContent = 'Edit Kendaraan';
+                    document.getElementById('customerId').value = vehicle.customer_id;
+                    document.getElementById('vehicleName').value = vehicle.vehicle_name;
+                    document.getElementById('plateNumber').value = vehicle.plate_number;
+                    document.getElementById('vehicleType').value = vehicle.type;
+                    document.getElementById('serviceInterval').value = vehicle.service_interval_days;
+                    document.getElementById('lastServiceDate').value = vehicle.last_service_date;
+                    document.getElementById('formModal').classList.add('show');
+                }
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal memuat data kendaraan', 'error');
+            }
+        }
+
+        async function deleteVehicle(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus kendaraan ini?')) return;
+            
+            try {
+                await API.deleteVehicle(id);
+                UI.showAlert('Kendaraan berhasil dihapus', 'success');
+                loadVehicles();
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal menghapus kendaraan', 'error');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('formModal').classList.remove('show');
+            editingVehicleId = null;
+        }
+
+        document.getElementById('vehicleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const customerId = document.getElementById('customerId').value;
+            const vehicleName = document.getElementById('vehicleName').value.trim();
+            const plateNumber = document.getElementById('plateNumber').value.trim();
+            const vehicleType = document.getElementById('vehicleType').value;
+            const serviceInterval = document.getElementById('serviceInterval').value;
+            const lastServiceDate = document.getElementById('lastServiceDate').value;
+
+            if (!customerId || !vehicleName || !plateNumber || !vehicleType || !lastServiceDate) {
+                UI.showAlert('Semua field harus diisi', 'error');
+                return;
+            }
+
+            try {
+                if (editingVehicleId) {
+                    await API.editVehicle(editingVehicleId, vehicleName, plateNumber, vehicleType, lastServiceDate, parseInt(serviceInterval));
+                    UI.showAlert('Kendaraan berhasil diupdate', 'success');
+                } else {
+                    await API.addVehicle(parseInt(customerId), vehicleName, plateNumber, vehicleType, lastServiceDate, parseInt(serviceInterval));
+                    UI.showAlert('Kendaraan berhasil ditambahkan', 'success');
+                }
+                closeModal();
+                loadVehicles();
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal menyimpan kendaraan', 'error');
+            }
+        });
+
+        function handleLogout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                API.logout().then(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                }).catch(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                });
+            }
+        }
+
+        window.addEventListener('load', () => {
+            checkAuth();
+            loadCustomers();
+            loadVehicles();
+        });
+
+        document.getElementById('formModal').addEventListener('click', (e) => {
+            if (e.target.id === 'formModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

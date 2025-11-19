@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelanggan - BengkelReminder</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .page-container { display: flex; min-height: 100vh; }
+        .sidebar { background-color: #1e3a8a; color: white; width: 250px; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; }
+        .main-content { margin-left: 250px; flex: 1; padding: 20px; }
+        .topbar { background: white; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .topbar-title h1 { font-size: 24px; font-weight: 700; color: #1e293b; margin: 0; }
+        .topbar-title p { color: #64748b; font-size: 14px; margin: 4px 0 0 0; }
+        .sidebar-brand { padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 20px; text-align: center; }
+        .sidebar-brand h2 { font-size: 20px; font-weight: 700; margin: 0; }
+        .sidebar-brand p { font-size: 12px; opacity: 0.7; margin: 4px 0 0 0; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li a { display: block; padding: 12px 20px; color: rgba(255, 255, 255, 0.8); text-decoration: none; border-left: 3px solid transparent; transition: all 0.3s ease; }
+        .sidebar-menu li a:hover { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-menu li a.active { background-color: rgba(255, 255, 255, 0.2); border-left-color: white; color: white; }
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+        .btn-primary { background: #1e3a8a; color: white; }
+        .btn-primary:hover { background: #1e40af; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-success { background: #16a34a; color: white; }
+        .btn-success:hover { background: #15803d; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border-radius: 8px; overflow: hidden; }
+        .table thead th { background: #f1f5f9; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        .table tbody td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .table tbody tr:hover { background: #f8fafc; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); align-items: center; justify-content: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; padding: 24px; border-radius: 8px; width: 90%; max-width: 500px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); }
+        .modal-header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+        .modal-title { font-size: 20px; font-weight: 700; color: #1e293b; }
+        .modal-close { background: none; border: none; font-size: 28px; cursor: pointer; color: #64748b; float: right; }
+        .modal-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: right; }
+        .modal-footer .btn { margin-left: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: #1e293b; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+        .form-control:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
+        .form-error { color: #dc2626; font-size: 12px; margin-top: 4px; display: none; }
+        .form-error.show { display: block; }
+        .empty-state { text-align: center; padding: 40px; color: #94a3b8; }
+        .topbar-actions { display: flex; gap: 12px; align-items: center; }
+        @media (max-width: 768px) { .sidebar { width: 100%; height: auto; position: relative; } .main-content { margin-left: 0; } .topbar { flex-direction: column; gap: 12px; align-items: flex-start; } .topbar-actions { width: 100%; justify-content: space-between; } }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <h2>🔧 BengkelReminder</h2>
+                <p>Sistem Pengingat Servis</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html" class="active">👥 Pelanggan</a></li>
+                <li><a href="vehicles.html">🚗 Kendaraan</a></li>
+                <li><a href="schedule.html">📅 Jadwal Servis</a></li>
+                <li><a href="reminders.html">📬 Log Reminder</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h1>Manajemen Pelanggan</h1>
+                    <p>Kelola data pelanggan bengkel</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" onclick="openAddModal()">+ Tambah Pelanggan</button>
+                    <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <div data-alert-container></div>
+
+            <!-- Customers Table -->
+            <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                <div id="customersTableContainer" style="padding: 20px;">
+                    <div class="empty-state">
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 class="modal-title" id="modalTitle">Tambah Pelanggan</h2>
+            </div>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label class="form-label" for="customerName">Nama Pelanggan</label>
+                    <input type="text" id="customerName" class="form-control" placeholder="Nama lengkap" required>
+                    <div class="form-error"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="customerPhone">Nomor WhatsApp</label>
+                    <input type="tel" id="customerPhone" class="form-control" placeholder="08xxxxxxxxxx" required>
+                    <div class="form-error"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="customerEmail">Email (Opsional)</label>
+                    <input type="email" id="customerEmail" class="form-control" placeholder="email@example.com">
+                    <div class="form-error"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/utils.js"></script>
+    <script>
+        let customers = [];
+        let editingCustomerId = null;
+
+        async function checkAuth() {
+            try {
+                const response = await API.checkAuth();
+                if (!response.success) {
+                    window.location.href = '../index.html';
+                }
+            } catch (error) {
+                window.location.href = '../index.html';
+            }
+        }
+
+        async function loadCustomers() {
+            try {
+                const response = await API.getCustomers();
+                if (response.success) {
+                    customers = response.data;
+                    renderCustomersTable();
+                }
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal memuat data pelanggan', 'error');
+            }
+        }
+
+        function renderCustomersTable() {
+            const container = document.getElementById('customersTableContainer');
+            
+            if (customers.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Belum ada pelanggan terdaftar</p></div>';
+                return;
+            }
+
+            let html = '<table class="table"><thead><tr><th>Nama</th><th>WhatsApp</th><th>Email</th><th>Terdaftar</th><th>Aksi</th></tr></thead><tbody>';
+            
+            customers.forEach(customer => {
+                const createdDate = UI.formatDate(customer.created_at);
+                html += `
+                    <tr>
+                        <td><strong>${customer.name}</strong></td>
+                        <td>${customer.phone}</td>
+                        <td>${customer.email || '-'}</td>
+                        <td>${createdDate}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="editCustomer(${customer.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCustomer(${customer.id})">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function openAddModal() {
+            editingCustomerId = null;
+            document.getElementById('modalTitle').textContent = 'Tambah Pelanggan';
+            document.getElementById('customerForm').reset();
+            document.getElementById('formModal').classList.add('show');
+        }
+
+        async function editCustomer(id) {
+            try {
+                const response = await API.getCustomer(id);
+                if (response.success) {
+                    const customer = response.data;
+                    editingCustomerId = id;
+                    document.getElementById('modalTitle').textContent = 'Edit Pelanggan';
+                    document.getElementById('customerName').value = customer.name;
+                    document.getElementById('customerPhone').value = customer.phone;
+                    document.getElementById('customerEmail').value = customer.email || '';
+                    document.getElementById('formModal').classList.add('show');
+                }
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal memuat data pelanggan', 'error');
+            }
+        }
+
+        async function deleteCustomer(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')) return;
+            
+            try {
+                await API.deleteCustomer(id);
+                UI.showAlert('Pelanggan berhasil dihapus', 'success');
+                loadCustomers();
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal menghapus pelanggan', 'error');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('formModal').classList.remove('show');
+            editingCustomerId = null;
+        }
+
+        document.getElementById('customerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+
+            if (!Validator.required(name) || !Validator.required(phone)) {
+                UI.showAlert('Nama dan WhatsApp harus diisi', 'error');
+                return;
+            }
+
+            if (!Validator.phone(phone)) {
+                UI.showAlert('Format nomor WhatsApp tidak valid', 'error');
+                return;
+            }
+
+            if (email && !Validator.email(email)) {
+                UI.showAlert('Format email tidak valid', 'error');
+                return;
+            }
+
+            try {
+                if (editingCustomerId) {
+                    await API.editCustomer(editingCustomerId, name, phone, email);
+                    UI.showAlert('Pelanggan berhasil diupdate', 'success');
+                } else {
+                    await API.addCustomer(name, phone, email);
+                    UI.showAlert('Pelanggan berhasil ditambahkan', 'success');
+                }
+                closeModal();
+                loadCustomers();
+            } catch (error) {
+                UI.showAlert(error.message || 'Gagal menyimpan pelanggan', 'error');
+            }
+        });
+
+        function handleLogout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                API.logout().then(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                }).catch(() => {
+                    Storage.clear();
+                    window.location.href = '../index.html';
+                });
+            }
+        }
+
+        window.addEventListener('load', () => {
+            checkAuth();
+            loadCustomers();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('formModal').addEventListener('click', (e) => {
+            if (e.target.id === 'formModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

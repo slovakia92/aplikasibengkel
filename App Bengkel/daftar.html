@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun BengkelReminder</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col justify-center items-center">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 mt-12">
+    <div class="flex items-center justify-center mb-6">
+      <svg class="h-10 w-10 text-blue-600 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 13l1-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 5M5 13v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm14 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      <span class="font-bold text-2xl text-blue-700">BengkelReminder</span>
+    </div>
+    <h2 class="text-xl font-bold text-center text-blue-700 mb-2">Daftar Akun Gratis</h2>
+    <p class="text-gray-600 text-center mb-6">Mulai gunakan pengingat servis otomatis dan tingkatkan omzet bengkel Anda!</p>
+    <form id="form-daftar" class="space-y-4">
+      <input type="text" name="nama" required placeholder="Nama Lengkap" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input type="text" name="nama_bengkel" required placeholder="Nama Bengkel" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input type="email" name="email" required placeholder="Email" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input type="password" name="password" required placeholder="Password" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <button type="submit" class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:scale-105 hover:shadow-xl transition">Daftar Gratis</button>
+    </form>
+    <div id="success-message" class="hidden mt-6 text-green-600 text-center font-semibold">Pendaftaran berhasil! Silakan cek email Anda untuk aktivasi akun.</div>
+  </div>
+  <script>
+    document.getElementById('form-daftar').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('success-message').classList.remove('hidden');
+      setTimeout(function() {
+        window.location.href = 'index.html';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
