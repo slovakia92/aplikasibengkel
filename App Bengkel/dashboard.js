@@ -1,3 +1,21 @@
+// Load riwayat service dari backend
+async function loadRiwayatService() {
+  const res = await fetch('riwayat.php');
+  const data = await res.json();
+  const tbody = document.getElementById('table-riwayat-body');
+  tbody.innerHTML = '';
+  data.forEach(r => {
+    tbody.innerHTML += `
+      <tr class="hover:bg-blue-50">
+        <td class="px-4 py-2">${r.nama_pelanggan}</td>
+        <td class="px-4 py-2">${r.kendaraan}</td>
+        <td class="px-4 py-2">${r.tanggal_service}</td>
+        <td class="px-4 py-2">${r.jenis_service}</td>
+        <td class="px-4 py-2">${r.keterangan}</td>
+      </tr>
+    `;
+  });
+}
 document.addEventListener("DOMContentLoaded", () => {
   // Counter Animation
   const counters = [
@@ -45,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function loadPelanggan() {
   const res = await fetch('pelanggan.php');
   const data = await res.json();
-  const tbody = document.querySelector('#table-pelanggan');
+  const tbody = document.getElementById('table-pelanggan-body');
   tbody.innerHTML = '';
   data.forEach(p => {
     tbody.innerHTML += `
@@ -54,7 +72,6 @@ async function loadPelanggan() {
         <td class="px-4 py-2">${p.kendaraan}</td>
         <td class="px-4 py-2">${p.whatsapp}</td>
         <td class="px-4 py-2">${p.tanggal_service}</td>
-        <td class="px-4 py-2">${getNextReminder(p.tanggal_service)}</td>
         <td class="px-4 py-2"><span class="text-green-600 font-semibold">Aktif</span></td>
         <td class="px-4 py-2 flex space-x-2">
           <button class="text-blue-600 hover:underline" onclick="editPelanggan(${p.id})">Edit</button>
@@ -164,24 +181,48 @@ function revealOnScroll() {
 window.addEventListener('scroll', revealOnScroll);
 window.addEventListener('DOMContentLoaded', revealOnScroll);
 
-// Active menu handler
+// Active menu handler & Main Content switcher
+const menuMap = {
+  'Dashboard': 'content-dashboard',
+  'Data Pelanggan': 'content-pelanggan',
+  'Riwayat Service': 'content-riwayat',
+  'Jadwal Reminder': 'content-jadwal',
+  'Pesan Custom WA': 'content-wa',
+  'Status Pengiriman': 'content-status',
+  'Import / Export': 'content-import',
+  'Pengaturan Bengkel': 'content-pengaturan',
+  'Bantuan': 'content-bantuan'
+};
 const sidebarLinks = document.querySelectorAll('.sidebar-link');
+const mainSections = document.querySelectorAll('.main-section');
 sidebarLinks.forEach(link => {
-  link.onclick = function() {
+  link.onclick = function(e) {
+    e.preventDefault();
     sidebarLinks.forEach(l => l.classList.remove('bg-blue-800', 'font-bold'));
     this.classList.add('bg-blue-800', 'font-bold');
+    mainSections.forEach(sec => sec.classList.add('hidden'));
+    const menuText = this.textContent.trim();
+    const sectionId = menuMap[menuText];
+    if (sectionId) {
+      document.getElementById(sectionId).classList.remove('hidden');
+    }
   };
 });
+// Default: show dashboard
+document.getElementById('content-dashboard').classList.remove('hidden');
 
 // Inisialisasi
 window.addEventListener('DOMContentLoaded', () => {
   loadPelanggan();
   loadLogNotifikasi();
-  document.getElementById('form-tambah-pelanggan').addEventListener('submit', tambahPelanggan);
+  loadRiwayatService();
+  // document.getElementById('form-tambah-pelanggan').addEventListener('submit', tambahPelanggan);
   // Karakter counter untuk pesan custom
   const textarea = document.getElementById('customMessage');
   const charCount = document.getElementById('charCount');
-  textarea.addEventListener('input', function() {
-    charCount.textContent = 'Karakter: ' + textarea.value.length;
-  });
+  if (textarea && charCount) {
+    textarea.addEventListener('input', function() {
+      charCount.textContent = 'Karakter: ' + textarea.value.length;
+    });
+  }
 });
