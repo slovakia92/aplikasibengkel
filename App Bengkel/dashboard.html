@@ -3,539 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BengkelReminder Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <link rel="icon" href="https://cdn.jsdelivr.net/npm/@heroicons/react/24/solid/car.svg" type="image/svg+xml">
+  <title>BengkelReminder - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="favicon.ico">
 </head>
-<body class="bg-gray-50 text-gray-900">
-  <!-- Sidebar -->
-  <aside id="sidebar" class="fixed top-0 left-0 h-screen w-[250px] md:w-[250px] w-0 md:block bg-blue-700 text-white flex flex-col z-40 shadow-lg transition-transform duration-300">
-    <div class="flex items-center h-16 px-6 border-b border-blue-600">
-      <svg class="h-8 w-8 text-white mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><use href="#car" /></svg>
-      <span class="font-bold text-xl tracking-wide">BengkelReminder</span>
-    </div>
-    <nav class="flex-1 py-6 px-2 space-y-2">
-      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition font-semibold bg-blue-800">
-        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#users" /></svg>
-        Data Pelanggan
-      </a>
-      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
-        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#bell" /></svg>
-        Ingatkan Pelanggan
-      </a>
-      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
-        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#import" /></svg>
-        Import Data Pelanggan
-      </a>
-      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
-        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#settings" /></svg>
-        Pengaturan Akun Bengkel
-      </a>
-      <a href="#" class="sidebar-link flex items-center px-4 py-3 rounded-lg hover:bg-blue-800 transition">
-        <svg class="h-6 w-6 text-blue-200 mr-3" fill="none" stroke="currentColor" stroke-width="2"><use href="#help" /></svg>
-        Hubungi Developer
-      </a>
-    </nav>
-  </aside>
-    <!-- Overlay untuk sidebar mobile -->
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden md:hidden" style="backdrop-filter: blur(2px);"></div>
-    <!-- Main Content untuk semua menu sidebar -->
-    <div class="main-content min-h-screen flex flex-col transition-all duration-300 md:ml-[250px] ml-0 md:pl-0 pl-0">
-      <div class="container mx-auto max-w-7xl px-2 md:px-8">
-      <!-- Statistik Cards -->
-      <section class="reveal py-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-        <!-- ...statistik cards seperti sebelumnya... -->
-        <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
-          <div class="bg-blue-100 p-3 rounded-full mr-4">
-            <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#users" /></svg>
+<body class="bg-gray-100 min-h-screen">
+  <!-- Sidebar & Header -->
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-lg flex flex-col justify-between">
+      <div>
+        <div class="p-6 border-b">
+          <h1 class="text-2xl font-bold text-blue-700">BengkelReminder</h1>
+          <span class="text-xs text-gray-400">Admin Panel</span>
+        </div>
+        <nav class="mt-6">
+          <a href="#" class="block py-2 px-6 text-blue-600 font-semibold bg-blue-50 rounded-l-full mb-2">Dashboard</a>
+          <a href="#" class="block py-2 px-6 text-gray-600 hover:bg-blue-50 rounded-l-full mb-2">Pelanggan</a>
+          <a href="#" class="block py-2 px-6 text-gray-600 hover:bg-blue-50 rounded-l-full mb-2">Kendaraan</a>
+          <a href="#" class="block py-2 px-6 text-gray-600 hover:bg-blue-50 rounded-l-full mb-2">Reminder</a>
+        </nav>
+      </div>
+      <div class="p-6 border-t flex items-center gap-3">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" class="w-10 h-10 rounded-full" alt="Admin">
+        <div>
+          <div class="font-semibold text-gray-700">Admin</div>
+          <a href="#" class="text-xs text-red-500">Logout</a>
+        </div>
+      </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <!-- Topbar -->
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-blue-700">Dashboard</h2>
+          <p class="text-gray-500">Selamat datang di sistem pengingat servis kendaraan pelanggan bengkel.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <input type="text" placeholder="Cari pelanggan..." class="border rounded px-3 py-2 text-sm focus:outline-blue-500">
+          <button class="bg-blue-600 text-white px-4 py-2 rounded shadow">+ Tambah Pelanggan</button>
+        </div>
+      </div>
+      <!-- Statistik -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded shadow p-6 flex items-center gap-4">
+          <div class="bg-blue-100 text-blue-700 rounded-full p-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20h6M3 20h5v-2a4 4 0 013-3.87M6 8a6 6 0 1112 0A6 6 0 016 8z" /></svg>
           </div>
           <div>
-            <div class="text-3xl font-bold text-blue-700 count-up" data-count="200">0</div>
-            <div class="text-sm text-gray-500 mt-1">Total Pelanggan</div>
+            <div class="text-lg font-bold text-gray-700">120</div>
+            <div class="text-xs text-gray-400">Total Pelanggan</div>
           </div>
         </div>
-        <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
-          <div class="bg-blue-100 p-3 rounded-full mr-4">
-            <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#car" /></svg>
-          </div>
-          <div>
-            <div class="text-3xl font-bold text-blue-700 count-up" data-count="120">0</div>
-            <div class="text-sm text-gray-500 mt-1">Total Kendaraan</div>
-          </div>
-        </div>
-        <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
-          <div class="bg-blue-100 p-3 rounded-full mr-4">
-            <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#bell" /></svg>
+        <div class="bg-white rounded shadow p-6 flex items-center gap-4">
+          <div class="bg-blue-100 text-blue-700 rounded-full p-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
           </div>
           <div>
-            <div class="text-3xl font-bold text-blue-700 count-up" data-count="15">0</div>
-            <div class="text-sm text-gray-500 mt-1">Reminder Hari Ini</div>
+            <div class="text-lg font-bold text-gray-700">210</div>
+            <div class="text-xs text-gray-400">Total Kendaraan</div>
           </div>
         </div>
-        <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
-          <div class="bg-blue-100 p-3 rounded-full mr-4">
-            <svg class="h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#calendar" /></svg>
-          </div>
-          <div>
-            <div class="text-3xl font-bold text-blue-700 count-up" data-count="50">0</div>
-            <div class="text-sm text-gray-500 mt-1">Reminder Bulan Ini</div>
-          </div>
-        </div>
-        <div class="bg-white rounded-xl shadow-md flex items-center p-6 hover:scale-105 hover:shadow-lg transition group">
-          <div class="bg-red-100 p-3 rounded-full mr-4">
-            <svg class="h-7 w-7 text-red-600" fill="none" stroke="currentColor" stroke-width="2"><use href="#x-circle" /></svg>
+        <div class="bg-white rounded shadow p-6 flex items-center gap-4">
+          <div class="bg-blue-100 text-blue-700 rounded-full p-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5" /></svg>
           </div>
           <div>
-            <div class="text-3xl font-bold text-red-600 count-up" data-count="2">0</div>
-            <div class="text-sm text-gray-500 mt-1">Reminder Gagal</div>
+            <div class="text-lg font-bold text-gray-700">85</div>
+            <div class="text-xs text-gray-400">Reminder Terkirim</div>
           </div>
         </div>
-      </section>
-      <!-- Log Notifikasi Reminder -->
-      <section class="reveal py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Status Pengiriman Reminder</h2>
-        <div class="overflow-x-auto rounded-xl shadow-md bg-white">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-blue-100">
-              <tr>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama Pelanggan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal Reminder</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Status</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="table-log-notifikasi" class="bg-white divide-y divide-gray-200">
-              <!-- Data log notifikasi akan diisi oleh dashboard.js -->
-            </tbody>
-          </table>
+      </div>
+      <!-- Tabel Pelanggan -->
+      <div class="bg-white rounded shadow p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-gray-700">Daftar Pelanggan</h3>
+          <button class="bg-blue-50 text-blue-700 px-3 py-1 rounded text-sm">Export</button>
         </div>
-      </section>
-      <!-- Quick Action Buttons -->
-      <section class="py-8 flex gap-4">
-        <button class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow hover:scale-105 hover:shadow-lg transition">Tambah Pelanggan</button>
-        <button class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow hover:scale-105 hover:shadow-lg transition">Tambah Riwayat Servis</button>
-      </section>
-      </div>
-    </div>
-
-    <!-- Data Pelanggan -->
-    <div id="content-pelanggan" class="main-section">
-      <div class="container mx-auto max-w-5xl px-2 md:px-8">
-        <section class="py-8 mt-6 rounded-xl shadow-lg border border-gray-200 bg-white">
-          <h2 class="text-lg font-bold text-blue-700 mb-4">Data Pelanggan</h2>
-          <div class="flex justify-between mb-4">
-            <button class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Tambah Pelanggan</button>
-            <input type="text" class="border rounded-lg px-3 py-2" placeholder="Cari pelanggan...">
-          </div>
-          <div id="table-pelanggan" class="bg-white rounded-xl shadow-md p-0 overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-              <thead class="bg-blue-100">
-                <tr>
-                  <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama</th>
-                  <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
-                  <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">WhatsApp</th>
-                  <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal Service</th>
-                  <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="table-pelanggan-body">
-                <tr class="hover:bg-green-50">
-                  <td class="px-4 py-2">Budi Santoso</td>
-                  <td class="px-4 py-2">Toyota Avanza</td>
-                  <td class="px-4 py-2">08123456789</td>
-                  <td class="px-4 py-2">2025-10-10</td>
-                  <td class="px-4 py-2 flex space-x-2">
-                    <button class="bg-blue-500 text-white px-2 py-1 rounded text-xs">Lihat Riwayat</button>
-                    <button class="bg-green-500 text-white px-2 py-1 rounded text-xs">Service Hari Ini</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-green-50">
-                  <td class="px-4 py-2">Siti Aminah</td>
-                  <td class="px-4 py-2">Honda Brio</td>
-                  <td class="px-4 py-2">08129876543</td>
-                  <td class="px-4 py-2">2025-09-15</td>
-                  <td class="px-4 py-2 flex space-x-2">
-                    <button class="bg-blue-500 text-white px-2 py-1 rounded text-xs">Lihat Riwayat</button>
-                    <button class="bg-green-500 text-white px-2 py-1 rounded text-xs">Service Hari Ini</button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </div>
-    <!-- Ingatkan Pelanggan -->
-    <div id="content-ingatkan" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-        <section class="py-8 mt-6 rounded-xl shadow-lg border border-gray-200 bg-white">
-          <h2 class="text-lg font-bold text-blue-700 mb-4">Ingatkan Pelanggan</h2>
-          <label class="block mb-2 font-semibold">Template Pesan WhatsApp</label>
-          <textarea rows="4" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="Tulis pesan template...">Halo, kendaraan Anda sudah waktunya servis kembali. Silakan datang ke bengkel kami. Terima kasih!</textarea>
-          <div class="text-sm text-gray-500 mb-2">Sistem akan mengirim pesan otomatis setelah 30 hari service.</div>
-        </section>
-      </div>
-    </div>
-    <!-- Import Data Pelanggan -->
-    <div id="content-import" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-        <section class="py-8 mt-6 rounded-xl shadow-lg border border-gray-200 bg-white">
-          <h2 class="text-lg font-bold text-blue-700 mb-4">Import Data Pelanggan</h2>
-          <form>
-            <label class="block mb-2 font-semibold">Upload Data (Excel/CSV)</label>
-            <input type="file" class="mb-2">
-            <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Import</button>
-          </form>
-        </section>
-      </div>
-    </div>
-    <!-- Pengaturan Akun Bengkel -->
-    <div id="content-pengaturan" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-        <section class="py-8 mt-6 rounded-xl shadow-lg border border-gray-200 bg-white">
-          <h2 class="text-lg font-bold text-blue-700 mb-4">Pengaturan Akun Bengkel</h2>
-          <form>
-            <label class="block mb-2 font-semibold">Icon Bengkel</label>
-            <input type="file" class="mb-2">
-            <label class="block mb-2 font-semibold">Status Akun</label>
-            <select class="w-full border rounded-lg px-3 py-2 mb-2">
-              <option>Aktif</option>
-              <option>Tidak Aktif</option>
-            </select>
-            <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Simpan Pengaturan</button>
-          </form>
-        </section>
-      </div>
-    </div>
-    <!-- Kontak Developer -->
-    <div id="content-developer" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-        <section class="py-8 mt-6 rounded-xl shadow-lg border border-gray-200 bg-white">
-          <h2 class="text-lg font-bold text-blue-700 mb-4">Hubungi Developer</h2>
-          <div class="mb-2">Email: <a href="mailto:support@bengkelreminder.com" class="text-blue-600 underline">support@bengkelreminder.com</a></div>
-          <div class="mb-2">WhatsApp: <a href="https://wa.me/6281234567890" class="text-blue-600 underline">0812-3456-7890</a></div>
-        </section>
-      </div>
-    </div>
-
-    <!-- Riwayat Service -->
-    <div id="content-riwayat" class="main-section hidden">
-      <div class="container mx-auto max-w-5xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Riwayat Service</h2>
-        <div class="flex justify-end mb-4">
-          <input type="text" class="border rounded-lg px-3 py-2" placeholder="Filter riwayat...">
-        </div>
-        <div id="table-riwayat" class="bg-white rounded-xl shadow-md p-0 overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-blue-100">
-              <tr>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama Pelanggan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal Service</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Jenis Service</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Keterangan</th>
-              </tr>
-            </thead>
-            <tbody id="table-riwayat-body">
-              <tr class="hover:bg-blue-50">
-                <td class="px-4 py-2">Budi Santoso</td>
-                <td class="px-4 py-2">Toyota Avanza</td>
-                <td class="px-4 py-2">2025-10-10</td>
-                <td class="px-4 py-2">Ganti Oli</td>
-                <td class="px-4 py-2">Oli mesin diganti</td>
-              </tr>
-              <tr class="hover:bg-blue-50">
-                <td class="px-4 py-2">Siti Aminah</td>
-                <td class="px-4 py-2">Honda Brio</td>
-                <td class="px-4 py-2">2025-09-15</td>
-                <td class="px-4 py-2">Servis Ringan</td>
-                <td class="px-4 py-2">Cek rem & filter udara</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      </div>
-    </div>
-
-    <!-- Jadwal Reminder -->
-    <div id="content-jadwal" class="main-section hidden">
-      <div class="container mx-auto max-w-5xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Jadwal Reminder</h2>
-        <div class="flex justify-end mb-4">
-          <input type="date" class="border rounded-lg px-3 py-2">
-        </div>
-        <div id="table-jadwal" class="bg-white rounded-xl shadow-md p-0 overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-blue-100">
-              <tr>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama Pelanggan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal Reminder</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Status</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="table-jadwal-body">
-              <tr class="hover:bg-blue-50">
-                <td class="px-4 py-2">Budi Santoso</td>
-                <td class="px-4 py-2">Toyota Avanza</td>
-                <td class="px-4 py-2">2025-11-20</td>
-                <td class="px-4 py-2 text-green-600 font-semibold">Terkirim</td>
-                <td class="px-4 py-2"><button class="text-blue-600 hover:underline text-xs">Kirim Ulang</button></td>
-              </tr>
-              <tr class="hover:bg-blue-50">
-                <td class="px-4 py-2">Siti Aminah</td>
-                <td class="px-4 py-2">Honda Brio</td>
-                <td class="px-4 py-2">2025-11-21</td>
-                <td class="px-4 py-2 text-red-600 font-semibold">Gagal</td>
-                <td class="px-4 py-2"><button class="text-blue-600 hover:underline text-xs">Kirim Ulang</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      </div>
-    </div>
-
-    <!-- Pesan Custom WA -->
-    <div id="content-wa" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Pesan Custom WA</h2>
-        <form class="bg-white rounded-xl shadow-md p-6 mb-4">
-          <label class="block mb-2 font-semibold">Pesan WhatsApp</label>
-          <textarea id="customMessage" rows="4" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="Tulis pesan custom..."></textarea>
-          <div id="charCount" class="text-sm text-gray-500 mb-2">Karakter: 0</div>
-          <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Kirim Pesan</button>
-        </form>
-        <div class="bg-white rounded-xl shadow-md p-6">
-          <h3 class="font-semibold mb-2">Log Pengiriman Pesan</h3>
-          <!-- Log pesan WA diisi JS -->
-        </div>
-      </section>
-      </div>
-    </div>
-
-    <!-- Status Pengiriman -->
-    <div id="content-status" class="main-section hidden">
-      <div class="container mx-auto max-w-5xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Status Pengiriman</h2>
-        <div class="flex gap-4 mb-4">
-          <div class="bg-green-100 text-green-700 px-4 py-2 rounded-lg font-bold">Sukses: <span id="status-sukses">0</span></div>
-          <div class="bg-red-100 text-red-700 px-4 py-2 rounded-lg font-bold">Gagal: <span id="status-gagal">0</span></div>
-        </div>
-        <div id="table-status" class="bg-white rounded-xl shadow-md p-0 overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-blue-100">
-              <tr>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama Pelanggan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Status</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Aksi</th>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="bg-blue-50 text-blue-700">
+                <th class="py-2 px-4 text-left">Nama</th>
+                <th class="py-2 px-4 text-left">No WA</th>
+                <th class="py-2 px-4 text-left">Email</th>
+                <th class="py-2 px-4 text-left">Aksi</th>
               </tr>
             </thead>
             <tbody>
-              <tbody id="table-status">
-                <tr class="hover:bg-blue-50">
-                  <td class="px-4 py-2">Budi Santoso</td>
-                  <td class="px-4 py-2">Toyota Avanza</td>
-                  <td class="px-4 py-2">2025-11-20</td>
-                  <td class="px-4 py-2 text-green-600 font-semibold">Terkirim</td>
-                  <td class="px-4 py-2"><button class="text-blue-600 hover:underline text-xs">Kirim Ulang</button></td>
-                </tr>
-                <tr class="hover:bg-blue-50">
-                  <td class="px-4 py-2">Siti Aminah</td>
-                  <td class="px-4 py-2">Honda Brio</td>
-                  <td class="px-4 py-2">2025-11-21</td>
-                  <td class="px-4 py-2 text-red-600 font-semibold">Gagal</td>
-                  <td class="px-4 py-2"><button class="text-blue-600 hover:underline text-xs">Kirim Ulang</button></td>
-                </tr>
-              </tbody>
+              <tr class="border-b hover:bg-blue-50">
+                <td class="py-2 px-4">Budi Santoso</td>
+                <td class="py-2 px-4">+628123456789</td>
+                <td class="py-2 px-4">budi@example.com</td>
+                <td class="py-2 px-4">
+                  <button class="text-blue-600 hover:underline mr-2">Detail</button>
+                  <button class="text-yellow-600 hover:underline mr-2">Edit</button>
+                  <button class="text-red-600 hover:underline">Hapus</button>
+                </td>
+              </tr>
+              <tr class="border-b hover:bg-blue-50">
+                <td class="py-2 px-4">Ani Rahma</td>
+                <td class="py-2 px-4">+628987654321</td>
+                <td class="py-2 px-4">ani@example.com</td>
+                <td class="py-2 px-4">
+                  <button class="text-blue-600 hover:underline mr-2">Detail</button>
+                  <button class="text-yellow-600 hover:underline mr-2">Edit</button>
+                  <button class="text-red-600 hover:underline">Hapus</button>
+                </td>
+              </tr>
+              <!-- Tambahkan baris pelanggan lain di sini -->
             </tbody>
           </table>
         </div>
-      </section>
       </div>
-    </div>
-
-    <!-- Import / Export -->
-    <div id="content-import" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Import / Export Data</h2>
-        <form class="bg-white rounded-xl shadow-md p-6 mb-4">
-          <label class="block mb-2 font-semibold">Import Data (Excel/CSV)</label>
-          <input type="file" class="mb-2">
-          <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Import</button>
-        </form>
-        <div class="bg-white rounded-xl shadow-md p-6 mb-4">
-          <button class="bg-green-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Export ke Excel</button>
-          <button class="bg-green-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition ml-2">Export ke CSV</button>
-        </div>
-        <div class="bg-white rounded-xl shadow-md p-6">
-          <h3 class="font-semibold mb-2">Log Import/Export</h3>
-          <!-- Log import/export diisi JS -->
-        </div>
-      </section>
-      </div>
-    </div>
-
-    <!-- Pengaturan Bengkel -->
-    <div id="content-pengaturan" class="main-section hidden">
-      <div class="container mx-auto max-w-xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Pengaturan Bengkel</h2>
-        <form class="bg-white rounded-xl shadow-md p-6">
-          <label class="block mb-2 font-semibold">Nama Bengkel</label>
-          <input type="text" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="Nama Bengkel">
-          <label class="block mb-2 font-semibold">Alamat</label>
-          <input type="text" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="Alamat Bengkel">
-          <label class="block mb-2 font-semibold">Kontak</label>
-          <input type="text" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="Nomor Kontak">
-          <label class="block mb-2 font-semibold">Logo Bengkel</label>
-          <input type="file" class="mb-2">
-          <label class="block mb-2 font-semibold">Template Reminder</label>
-          <textarea class="w-full border rounded-lg px-3 py-2 mb-2" rows="3" placeholder="Template pesan reminder..."></textarea>
-          <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg shadow hover:scale-105 transition">Simpan Pengaturan</button>
-        </form>
-      </section>
-      </div>
-    </div>
-
-    <!-- Bantuan -->
-    <div id="content-bantuan" class="main-section hidden">
-      <div class="container mx-auto max-w-2xl px-2 md:px-8">
-      <section class="py-8">
-        <h2 class="text-lg font-bold text-blue-700 mb-4">Bantuan</h2>
-        <div class="bg-white rounded-xl shadow-md p-6 mb-4">
-          <h3 class="font-semibold mb-2">FAQ</h3>
-          <ul class="list-disc pl-6 text-gray-700">
-            <li>Cara menambah pelanggan dan riwayat service</li>
-            <li>Cara mengatur jadwal reminder</li>
-            <li>Cara mengirim pesan WhatsApp custom</li>
-            <li>Cara import/export data pelanggan</li>
-            <li>Cara mengatur profil bengkel</li>
-          </ul>
-        </div>
-        <div class="bg-white rounded-xl shadow-md p-6 mb-4">
-          <h3 class="font-semibold mb-2">Kontak Support</h3>
-          <p>Email: support@bengkelreminder.com</p>
-          <p>WhatsApp: 0812-3456-7890</p>
-        </div>
-        <div class="bg-white rounded-xl shadow-md p-6">
-          <h3 class="font-semibold mb-2">Dokumentasi & Tutorial</h3>
-          <a href="#" class="text-blue-600 underline">Lihat dokumentasi aplikasi</a>
-        </div>
-      </section>
-      </div>
-    </div>
-      <div class="overflow-x-auto rounded-xl shadow-md bg-white">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-blue-100">
-            <tr>
-              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Nama Pelanggan</th>
-              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Kendaraan</th>
-              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Tanggal Reminder</th>
-              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Status</th>
-              <th class="px-4 py-2 text-left text-xs font-medium text-blue-700 uppercase">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="table-log-notifikasi" class="bg-white divide-y divide-gray-200">
-            <!-- Data log notifikasi akan diisi oleh dashboard.js -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Quick Action Buttons -->
-    <section class="py-8 px-4 md:px-8 flex gap-4">
-      <button class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow hover:scale-105 hover:shadow-lg transition">Tambah Pelanggan</button>
-      <button class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow hover:scale-105 hover:shadow-lg transition">Tambah Riwayat Servis</button>
-    </section>
+    </main>
   </div>
-  <style>
-    @media (max-width: 1024px) {
-      #sidebar {
-        transform: translateX(-100%);
-        position: fixed;
-        left: 0;
-        top: 0;
-        z-index: 40;
-        width: 80vw;
-        max-width: 320px;
-        display: none;
-      }
-      #sidebar.active {
-        transform: translateX(0);
-        display: block;
-      }
-      .main-content {
-        margin-left: 0 !important;
-        padding-left: 0 !important;
-      }
-      #sidebar-overlay.active {
-        display: block;
-      }
-    }
-    @media (min-width: 1024px) {
-      #sidebar {
-        transform: translateX(0);
-        position: fixed;
-        left: 0;
-        top: 0;
-        z-index: 40;
-        width: 250px;
-        display: block;
-      }
-      .main-content {
-        margin-left: 250px !important;
-        padding-left: 0 !important;
-        min-width: 0;
-      }
-      #sidebar-overlay {
-        display: none !important;
-      }
-    }
-    .main-content {
-      box-sizing: border-box;
-      padding-right: 0;
-      padding-left: 0;
-      min-width: 0;
-    }
-    @media (max-width: 640px) {
-      .main-content {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-      }
-      #sidebar {
-        width: 100vw;
-        max-width: 100vw;
-      }
-    }
-  </style>
-
-  <!-- Heroicons SVG Definitions -->
-  <svg style="display:none">
-    <symbol id="car" viewBox="0 0 24 24"><path d="M3 13l1-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 5M5 13v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm14 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="users" viewBox="0 0 24 24"><path d="M17 20v-2a4 4 0 0 0-3-3.87M9 20v-2a4 4 0 0 1 3-3.87M7 8a4 4 0 1 1 8 0 4 4 0 0 1-8 0zm13 8v2a4 4 0 0 1-3 3.87M3 16v2a4 4 0 0 0 3 3.87" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="home" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="history" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="import" viewBox="0 0 24 24"><path d="M12 19V6m0 0l-7 7m7-7l7 7" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09c.7 0 1.31-.4 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09c.7 0 1.31-.4 1.51-1V3a2 2 0 0 1 4 0v.09c0 .7.4 1.31 1 1.51a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09c0 .7.4 1.31 1 1.51a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09c-.7 0-1.31.4-1.51 1z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-1a4 4 0 1 0-4-4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="bell" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0 1 18 14.158V11a6.002 6.002 0 0 0-4-5.659V5a2 2 0 1 0-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 0 1-6 0v-1m6 0H9" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-    <symbol id="x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-  </svg>
-  <script src="dashboard.js"></script>
 </body>
 </html>

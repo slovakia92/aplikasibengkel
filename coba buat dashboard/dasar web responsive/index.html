@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Aplikasi Pengingat Servis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="logo">AP</div>
+            <div class="brand-text">Pengingat Servis</div>
+        </div>
+        <nav class="nav">
+            <button class="nav-item active"><span class="material-symbols-outlined nav-icon">home</span><span class="nav-label">Dashboard</span></button>
+            <button class="nav-item"><span class="material-symbols-outlined nav-icon">people</span><span class="nav-label">Data Pelanggan</span></button>
+            <button class="nav-item"><span class="material-symbols-outlined nav-icon">notifications</span><span class="nav-label">Ingatkan Pelanggan</span></button>
+            <button class="nav-item"><span class="material-symbols-outlined nav-icon">upload</span><span class="nav-label">Import / Export</span></button>
+            <button class="nav-item"><span class="material-symbols-outlined nav-icon">settings</span><span class="nav-label">Pengaturan Akun</span></button>
+            <button class="nav-item"><span class="material-symbols-outlined nav-icon">logout</span><span class="nav-label">Keluar</span></button>
+        </nav>
+        <button id="collapseBtn" class="collapse-btn" aria-label="Toggle sidebar">&#9776;</button>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="mobile-menu">☰</button>
+                <h1 class="title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="user">Admin</div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="kpi-grid">
+                <div class="card kpi">
+                    <div class="kpi-title">Total Pelanggan</div>
+                    <div class="kpi-value">126</div>
+                </div>
+                <div class="card kpi">
+                    <div class="kpi-title">Terkirim</div>
+                    <div class="kpi-value">106</div>
+                </div>
+                <div class="card kpi">
+                    <div class="kpi-title">Belum Terkirim</div>
+                    <div class="kpi-value">20</div>
+                </div>
+                <div class="card kpi">
+                    <div class="kpi-title">Pelanggan Baru</div>
+                    <div class="kpi-value">8</div>
+                </div>
+            </section>
+
+            <section class="main-grid">
+                <div class="card table-card">
+                    <div class="card-header">
+                        <h3>Daftar Pelanggan</h3>
+                        <div class="table-header-right">
+                            <div class="search-wrap">
+                                <span class="material-symbols-outlined search-icon">search</span>
+                                <input id="tableSearch" class="search" placeholder="Cari pelanggan...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Motor</th>
+                                <th>Terakhir Diservis</th>
+                                <th>Servis Berikutnya</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+<!-- 100 dummy rows: Name Customer 001..100, motor cycles, dates pattern -->
+<!-- pattern: last serviced = 2025-(mm)-(dd), next = 2026-(mm+6)-(dd), status alternates -->
+<!-- generated -->
+                            <tr><td>Customer 001</td><td>Vario 125</td><td>2025-01-01</td><td>2026-07-01</td><td class="status ok">Sudah diingatkan — 2025-01-02</td></tr>
+                            <tr><td>Customer 002</td><td>Supra X</td><td>2025-02-02</td><td>2026-08-02</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 003</td><td>Nmax</td><td>2025-03-03</td><td>2026-09-03</td><td class="status ok">Sudah diingatkan — 2025-03-04</td></tr>
+                            <tr><td>Customer 004</td><td>Mio</td><td>2025-04-04</td><td>2026-10-04</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 005</td><td>Beat</td><td>2025-05-05</td><td>2026-11-05</td><td class="status ok">Sudah diingatkan — 2025-05-06</td></tr>
+                            <tr><td>Customer 006</td><td>Vespa</td><td>2025-06-06</td><td>2026-12-06</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 007</td><td>CBR</td><td>2025-07-07</td><td>2026-01-07</td><td class="status ok">Sudah diingatkan — 2025-07-08</td></tr>
+                            <tr><td>Customer 008</td><td>PCX</td><td>2025-08-08</td><td>2026-02-08</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 009</td><td>Aerox</td><td>2025-09-09</td><td>2026-03-09</td><td class="status ok">Sudah diingatkan — 2025-09-10</td></tr>
+                            <tr><td>Customer 010</td><td>Scoopy</td><td>2025-10-10</td><td>2026-04-10</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 011</td><td>Vario 125</td><td>2025-11-11</td><td>2026-05-11</td><td class="status ok">Sudah diingatkan — 2025-11-12</td></tr>
+                            <tr><td>Customer 012</td><td>Supra X</td><td>2025-12-12</td><td>2026-06-12</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 013</td><td>Nmax</td><td>2025-01-13</td><td>2026-07-13</td><td class="status ok">Sudah diingatkan — 2025-01-14</td></tr>
+                            <tr><td>Customer 014</td><td>Mio</td><td>2025-02-14</td><td>2026-08-14</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 015</td><td>Beat</td><td>2025-03-15</td><td>2026-09-15</td><td class="status ok">Sudah diingatkan — 2025-03-16</td></tr>
+                            <tr><td>Customer 016</td><td>Vespa</td><td>2025-04-16</td><td>2026-10-16</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 017</td><td>CBR</td><td>2025-05-17</td><td>2026-11-17</td><td class="status ok">Sudah diingatkan — 2025-05-18</td></tr>
+                            <tr><td>Customer 018</td><td>PCX</td><td>2025-06-18</td><td>2026-12-18</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 019</td><td>Aerox</td><td>2025-07-19</td><td>2026-01-19</td><td class="status ok">Sudah diingatkan — 2025-07-20</td></tr>
+                            <tr><td>Customer 020</td><td>Scoopy</td><td>2025-08-20</td><td>2026-02-20</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 021</td><td>Vario 125</td><td>2025-09-21</td><td>2026-03-21</td><td class="status ok">Sudah diingatkan — 2025-09-22</td></tr>
+                            <tr><td>Customer 022</td><td>Supra X</td><td>2025-10-22</td><td>2026-04-22</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 023</td><td>Nmax</td><td>2025-11-23</td><td>2026-05-23</td><td class="status ok">Sudah diingatkan — 2025-11-24</td></tr>
+                            <tr><td>Customer 024</td><td>Mio</td><td>2025-12-24</td><td>2026-06-24</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 025</td><td>Beat</td><td>2025-01-25</td><td>2026-07-25</td><td class="status ok">Sudah diingatkan — 2025-01-26</td></tr>
+                            <tr><td>Customer 026</td><td>Vespa</td><td>2025-02-26</td><td>2026-08-26</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 027</td><td>CBR</td><td>2025-03-27</td><td>2026-09-27</td><td class="status ok">Sudah diingatkan — 2025-03-28</td></tr>
+                            <tr><td>Customer 028</td><td>PCX</td><td>2025-04-28</td><td>2026-10-28</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 029</td><td>Aerox</td><td>2025-05-01</td><td>2026-11-01</td><td class="status ok">Sudah diingatkan — 2025-05-02</td></tr>
+                            <tr><td>Customer 030</td><td>Scoopy</td><td>2025-06-02</td><td>2026-12-02</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 031</td><td>Vario 125</td><td>2025-07-03</td><td>2026-01-03</td><td class="status ok">Sudah diingatkan — 2025-07-04</td></tr>
+                            <tr><td>Customer 032</td><td>Supra X</td><td>2025-08-04</td><td>2026-02-04</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 033</td><td>Nmax</td><td>2025-09-05</td><td>2026-03-05</td><td class="status ok">Sudah diingatkan — 2025-09-06</td></tr>
+                            <tr><td>Customer 034</td><td>Mio</td><td>2025-10-06</td><td>2026-04-06</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 035</td><td>Beat</td><td>2025-11-07</td><td>2026-05-07</td><td class="status ok">Sudah diingatkan — 2025-11-08</td></tr>
+                            <tr><td>Customer 036</td><td>Vespa</td><td>2025-12-08</td><td>2026-06-08</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 037</td><td>CBR</td><td>2025-01-09</td><td>2026-07-09</td><td class="status ok">Sudah diingatkan — 2025-01-10</td></tr>
+                            <tr><td>Customer 038</td><td>PCX</td><td>2025-02-10</td><td>2026-08-10</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 039</td><td>Aerox</td><td>2025-03-11</td><td>2026-09-11</td><td class="status ok">Sudah diingatkan — 2025-03-12</td></tr>
+                            <tr><td>Customer 040</td><td>Scoopy</td><td>2025-04-12</td><td>2026-10-12</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 041</td><td>Vario 125</td><td>2025-05-13</td><td>2026-11-13</td><td class="status ok">Sudah diingatkan — 2025-05-14</td></tr>
+                            <tr><td>Customer 042</td><td>Supra X</td><td>2025-06-14</td><td>2026-12-14</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 043</td><td>Nmax</td><td>2025-07-15</td><td>2026-01-15</td><td class="status ok">Sudah diingatkan — 2025-07-16</td></tr>
+                            <tr><td>Customer 044</td><td>Mio</td><td>2025-08-16</td><td>2026-02-16</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 045</td><td>Beat</td><td>2025-09-17</td><td>2026-03-17</td><td class="status ok">Sudah diingatkan — 2025-09-18</td></tr>
+                            <tr><td>Customer 046</td><td>Vespa</td><td>2025-10-18</td><td>2026-04-18</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 047</td><td>CBR</td><td>2025-11-19</td><td>2026-05-19</td><td class="status ok">Sudah diingatkan — 2025-11-20</td></tr>
+                            <tr><td>Customer 048</td><td>PCX</td><td>2025-12-20</td><td>2026-06-20</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 049</td><td>Aerox</td><td>2025-01-21</td><td>2026-07-21</td><td class="status ok">Sudah diingatkan — 2025-01-22</td></tr>
+                            <tr><td>Customer 050</td><td>Scoopy</td><td>2025-02-22</td><td>2026-08-22</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 051</td><td>Vario 125</td><td>2025-03-23</td><td>2026-09-23</td><td class="status ok">Sudah diingatkan — 2025-03-24</td></tr>
+                            <tr><td>Customer 052</td><td>Supra X</td><td>2025-04-24</td><td>2026-10-24</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 053</td><td>Nmax</td><td>2025-05-25</td><td>2026-11-25</td><td class="status ok">Sudah diingatkan — 2025-05-26</td></tr>
+                            <tr><td>Customer 054</td><td>Mio</td><td>2025-06-26</td><td>2026-12-26</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 055</td><td>Beat</td><td>2025-07-27</td><td>2026-01-27</td><td class="status ok">Sudah diingatkan — 2025-07-28</td></tr>
+                            <tr><td>Customer 056</td><td>Vespa</td><td>2025-08-28</td><td>2026-02-28</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 057</td><td>CBR</td><td>2025-09-01</td><td>2026-03-01</td><td class="status ok">Sudah diingatkan — 2025-09-02</td></tr>
+                            <tr><td>Customer 058</td><td>PCX</td><td>2025-10-02</td><td>2026-04-02</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 059</td><td>Aerox</td><td>2025-11-03</td><td>2026-05-03</td><td class="status ok">Sudah diingatkan — 2025-11-04</td></tr>
+                            <tr><td>Customer 060</td><td>Scoopy</td><td>2025-12-04</td><td>2026-06-04</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 061</td><td>Vario 125</td><td>2025-01-05</td><td>2026-07-05</td><td class="status ok">Sudah diingatkan — 2025-01-06</td></tr>
+                            <tr><td>Customer 062</td><td>Supra X</td><td>2025-02-06</td><td>2026-08-06</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 063</td><td>Nmax</td><td>2025-03-07</td><td>2026-09-07</td><td class="status ok">Sudah diingatkan — 2025-03-08</td></tr>
+                            <tr><td>Customer 064</td><td>Mio</td><td>2025-04-08</td><td>2026-10-08</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 065</td><td>Beat</td><td>2025-05-09</td><td>2026-11-09</td><td class="status ok">Sudah diingatkan — 2025-05-10</td></tr>
+                            <tr><td>Customer 066</td><td>Vespa</td><td>2025-06-10</td><td>2026-12-10</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 067</td><td>CBR</td><td>2025-07-11</td><td>2026-01-11</td><td class="status ok">Sudah diingatkan — 2025-07-12</td></tr>
+                            <tr><td>Customer 068</td><td>PCX</td><td>2025-08-12</td><td>2026-02-12</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 069</td><td>Aerox</td><td>2025-09-13</td><td>2026-03-13</td><td class="status ok">Sudah diingatkan — 2025-09-14</td></tr>
+                            <tr><td>Customer 070</td><td>Scoopy</td><td>2025-10-14</td><td>2026-04-14</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 071</td><td>Vario 125</td><td>2025-11-15</td><td>2026-05-15</td><td class="status ok">Sudah diingatkan — 2025-11-16</td></tr>
+                            <tr><td>Customer 072</td><td>Supra X</td><td>2025-12-16</td><td>2026-06-16</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 073</td><td>Nmax</td><td>2025-01-17</td><td>2026-07-17</td><td class="status ok">Sudah diingatkan — 2025-01-18</td></tr>
+                            <tr><td>Customer 074</td><td>Mio</td><td>2025-02-18</td><td>2026-08-18</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 075</td><td>Beat</td><td>2025-03-19</td><td>2026-09-19</td><td class="status ok">Sudah diingatkan — 2025-03-20</td></tr>
+                            <tr><td>Customer 076</td><td>Vespa</td><td>2025-04-20</td><td>2026-10-20</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 077</td><td>CBR</td><td>2025-05-21</td><td>2026-11-21</td><td class="status ok">Sudah diingatkan — 2025-05-22</td></tr>
+                            <tr><td>Customer 078</td><td>PCX</td><td>2025-06-22</td><td>2026-12-22</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 079</td><td>Aerox</td><td>2025-07-23</td><td>2026-01-23</td><td class="status ok">Sudah diingatkan — 2025-07-24</td></tr>
+                            <tr><td>Customer 080</td><td>Scoopy</td><td>2025-08-24</td><td>2026-02-24</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 081</td><td>Vario 125</td><td>2025-09-25</td><td>2026-03-25</td><td class="status ok">Sudah diingatkan — 2025-09-26</td></tr>
+                            <tr><td>Customer 082</td><td>Supra X</td><td>2025-10-26</td><td>2026-04-26</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 083</td><td>Nmax</td><td>2025-11-27</td><td>2026-05-27</td><td class="status ok">Sudah diingatkan — 2025-11-28</td></tr>
+                            <tr><td>Customer 084</td><td>Mio</td><td>2025-12-28</td><td>2026-06-28</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 085</td><td>Beat</td><td>2025-01-29</td><td>2026-07-29</td><td class="status ok">Sudah diingatkan — 2025-01-30</td></tr>
+                            <tr><td>Customer 086</td><td>Vespa</td><td>2025-02-01</td><td>2026-08-01</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 087</td><td>CBR</td><td>2025-03-02</td><td>2026-09-02</td><td class="status ok">Sudah diingatkan — 2025-03-03</td></tr>
+                            <tr><td>Customer 088</td><td>PCX</td><td>2025-04-03</td><td>2026-10-03</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 089</td><td>Aerox</td><td>2025-05-04</td><td>2026-11-04</td><td class="status ok">Sudah diingatkan — 2025-05-05</td></tr>
+                            <tr><td>Customer 090</td><td>Scoopy</td><td>2025-06-05</td><td>2026-12-05</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 091</td><td>Vario 125</td><td>2025-07-06</td><td>2026-01-06</td><td class="status ok">Sudah diingatkan — 2025-07-07</td></tr>
+                            <tr><td>Customer 092</td><td>Supra X</td><td>2025-08-07</td><td>2026-02-07</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 093</td><td>Nmax</td><td>2025-09-08</td><td>2026-03-08</td><td class="status ok">Sudah diingatkan — 2025-09-09</td></tr>
+                            <tr><td>Customer 094</td><td>Mio</td><td>2025-10-09</td><td>2026-04-09</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 095</td><td>Beat</td><td>2025-11-10</td><td>2026-05-10</td><td class="status ok">Sudah diingatkan — 2025-11-11</td></tr>
+                            <tr><td>Customer 096</td><td>Vespa</td><td>2025-12-11</td><td>2026-06-11</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 097</td><td>CBR</td><td>2025-01-12</td><td>2026-07-12</td><td class="status ok">Sudah diingatkan — 2025-01-13</td></tr>
+                            <tr><td>Customer 098</td><td>PCX</td><td>2025-02-13</td><td>2026-08-13</td><td class="status late">Belum diingatkan</td></tr>
+                            <tr><td>Customer 099</td><td>Aerox</td><td>2025-03-14</td><td>2026-09-14</td><td class="status ok">Sudah diingatkan — 2025-03-15</td></tr>
+                            <tr><td>Customer 100</td><td>Scoopy</td><td>2025-04-15</td><td>2026-10-15</td><td class="status late">Belum diingatkan</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bottombar">
+            <div>&copy; 2025 | Coderav.co.id</div>
+        </footer>
+    </div>
+
+    <!-- testing grid -->
+     <div class="containerX">
+        <div class="box1">1</div>
+        <div class="box1">2</div>
+        <div class="box1">3</div>
+        <div class="box1">4</div>
+     </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

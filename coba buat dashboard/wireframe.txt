@@ -1,0 +1,30 @@
+- Dashboard
+  .jumlah pelanggan
+  .jumlah pesan terkirim hari ini
+  .
+
+
+- Data Pelanggan
+  main content :
+  .tabel data pelanggan 
+  .tombol tambah pelanggan (di bagian atas tabel)
+  .tombol lihat riwayat service mobil/motor pelanggan (disebelah kanan data pelanggan)
+  .tombol service (untuk menginput pelanggan yang sudah servis hari ini, nanti akan di notifikasi 30 hari ke depan)
+
+
+- Ingatkan Pelanggan
+    main content :
+  .tulisan pesan yang ingin dikirimkan ke palanggan (template defaultnya)
+  .sistem akan mengirim pesan otomatis setelah 30 hari service
+
+- import data pelanggan
+  main content :   
+  . buat form upload data dalam format excel/csv
+
+
+- Pengaturan akun bengkel
+  main content :   
+  .merubah icon bengkel
+  .status akun aktif/tidak
+
+- Kontak developer
